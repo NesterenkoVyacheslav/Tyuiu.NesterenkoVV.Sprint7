@@ -28,16 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             menuStripMain = new MenuStrip();
             справкаToolStripMenuItem = new ToolStripMenuItem();
-            оПрограммеToolStripMenuItem = new ToolStripMenuItem();
-            руководствоПользователяToolStripMenuItem = new ToolStripMenuItem();
+            ToolStripMenuItemAbout = new ToolStripMenuItem();
+            ToolStripMenuItemGuide = new ToolStripMenuItem();
             panelRightStats = new Panel();
             groupBoxCharts = new GroupBox();
             panelLeftStats = new Panel();
@@ -55,7 +51,7 @@
             tabControlInfo = new TabControl();
             Договор = new TabPage();
             groupBoxStatsCon = new GroupBox();
-            chartCon = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            plotViewCon = new OxyPlot.WindowsForms.PlotView();
             textBoxMaxSumOut = new TextBox();
             textBoxMinSumOut = new TextBox();
             textBoxAvgSumOut = new TextBox();
@@ -80,11 +76,24 @@
             buttonSaveFileCon = new Button();
             dataGridViewCon = new DataGridView();
             Сортруники = new TabPage();
+            groupBox1 = new GroupBox();
+            plotViewEmp = new OxyPlot.WindowsForms.PlotView();
+            textBoxInMaxOklEmp = new TextBox();
+            textBoxInMinOklEmp = new TextBox();
+            textBoxInAvgSumOkl = new TextBox();
+            textBoxInSumOklEmp = new TextBox();
+            textBoxInCountOklEmp = new TextBox();
+            textBoxMinOklEmp = new TextBox();
+            textBoxMaxOklEmp = new TextBox();
+            textBoxAvgSumOkl = new TextBox();
+            textBoxSumOklEmp = new TextBox();
+            textBoxCountOklEmp = new TextBox();
             groupBoxEmpSearch = new GroupBox();
+            buttonSearchEmp = new Button();
             textBoxSearchEmp = new TextBox();
             labelSearchEmployees = new Label();
             groupBoxEmployeesEdit = new GroupBox();
-            buttonRefreshEmp = new Button();
+            buttonRefreshStatEmp = new Button();
             buttonEditRowEmp = new Button();
             buttonDelRowEmp = new Button();
             buttonAddRowEmp = new Button();
@@ -96,16 +105,17 @@
             saveFileDialogEmp = new SaveFileDialog();
             saveFileDialogCon = new SaveFileDialog();
             openFileDialogCon = new OpenFileDialog();
+            toolTip = new ToolTip(components);
             menuStripMain.SuspendLayout();
             tabControlInfo.SuspendLayout();
             Договор.SuspendLayout();
             groupBoxStatsCon.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)chartCon).BeginInit();
             groupBoxConSearch.SuspendLayout();
             groupBoxContractsEdit.SuspendLayout();
             groupBoxContractsFile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewCon).BeginInit();
             Сортруники.SuspendLayout();
+            groupBox1.SuspendLayout();
             groupBoxEmpSearch.SuspendLayout();
             groupBoxEmployeesEdit.SuspendLayout();
             groupBoxEmployeesFile.SuspendLayout();
@@ -124,22 +134,24 @@
             // 
             // справкаToolStripMenuItem
             // 
-            справкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { оПрограммеToolStripMenuItem, руководствоПользователяToolStripMenuItem });
+            справкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { ToolStripMenuItemAbout, ToolStripMenuItemGuide });
             справкаToolStripMenuItem.Name = "справкаToolStripMenuItem";
             справкаToolStripMenuItem.Size = new Size(65, 20);
             справкаToolStripMenuItem.Text = "Справка";
             // 
-            // оПрограммеToolStripMenuItem
+            // ToolStripMenuItemAbout
             // 
-            оПрограммеToolStripMenuItem.Name = "оПрограммеToolStripMenuItem";
-            оПрограммеToolStripMenuItem.Size = new Size(221, 22);
-            оПрограммеToolStripMenuItem.Text = "О программе";
+            ToolStripMenuItemAbout.Name = "ToolStripMenuItemAbout";
+            ToolStripMenuItemAbout.Size = new Size(221, 22);
+            ToolStripMenuItemAbout.Text = "О программе";
+            ToolStripMenuItemAbout.Click += ToolStripMenuItemAbout_Click;
             // 
-            // руководствоПользователяToolStripMenuItem
+            // ToolStripMenuItemGuide
             // 
-            руководствоПользователяToolStripMenuItem.Name = "руководствоПользователяToolStripMenuItem";
-            руководствоПользователяToolStripMenuItem.Size = new Size(221, 22);
-            руководствоПользователяToolStripMenuItem.Text = "Руководство пользователя";
+            ToolStripMenuItemGuide.Name = "ToolStripMenuItemGuide";
+            ToolStripMenuItemGuide.Size = new Size(221, 22);
+            ToolStripMenuItemGuide.Text = "Руководство пользователя";
+            ToolStripMenuItemGuide.Click += ToolStripMenuItemGuide_Click;
             // 
             // panelRightStats
             // 
@@ -280,7 +292,7 @@
             tabControlInfo.Location = new Point(0, 27);
             tabControlInfo.Name = "tabControlInfo";
             tabControlInfo.SelectedIndex = 0;
-            tabControlInfo.Size = new Size(946, 681);
+            tabControlInfo.Size = new Size(946, 593);
             tabControlInfo.TabIndex = 3;
             // 
             // Договор
@@ -292,14 +304,14 @@
             Договор.Controls.Add(dataGridViewCon);
             Договор.Location = new Point(4, 24);
             Договор.Name = "Договор";
-            Договор.Size = new Size(938, 653);
+            Договор.Size = new Size(938, 565);
             Договор.TabIndex = 0;
             Договор.Text = "Договор";
             Договор.UseVisualStyleBackColor = true;
             // 
             // groupBoxStatsCon
             // 
-            groupBoxStatsCon.Controls.Add(chartCon);
+            groupBoxStatsCon.Controls.Add(plotViewCon);
             groupBoxStatsCon.Controls.Add(textBoxMaxSumOut);
             groupBoxStatsCon.Controls.Add(textBoxMinSumOut);
             groupBoxStatsCon.Controls.Add(textBoxAvgSumOut);
@@ -310,36 +322,24 @@
             groupBoxStatsCon.Controls.Add(textBoxAvgSum);
             groupBoxStatsCon.Controls.Add(textBoxSum);
             groupBoxStatsCon.Controls.Add(textBoxCountCon);
-            groupBoxStatsCon.Location = new Point(16, 377);
+            groupBoxStatsCon.Location = new Point(0, 349);
             groupBoxStatsCon.Name = "groupBoxStatsCon";
-            groupBoxStatsCon.Size = new Size(922, 273);
+            groupBoxStatsCon.Size = new Size(922, 209);
             groupBoxStatsCon.TabIndex = 7;
             groupBoxStatsCon.TabStop = false;
             groupBoxStatsCon.Text = "Статистика договоров";
             // 
-            // chartCon
+            // plotViewCon
             // 
-            chartArea1.Name = "ChartArea1";
-            chartArea2.Name = "ChartArea2";
-            chartCon.ChartAreas.Add(chartArea1);
-            chartCon.ChartAreas.Add(chartArea2);
-            legend1.Name = "Legend1";
-            chartCon.Legends.Add(legend1);
-            chartCon.Location = new Point(436, -20);
-            chartCon.Name = "chartCon";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
-            series1.IsVisibleInLegend = false;
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chartCon.Series.Add(series1);
-            chartCon.Size = new Size(451, 300);
-            chartCon.TabIndex = 10;
-            chartCon.Text = "chart1";
-            title1.Name = "Title1";
-            title1.Text = "МДА";
-            title1.Visible = false;
-            chartCon.Titles.Add(title1);
+            plotViewCon.Location = new Point(402, 9);
+            plotViewCon.Name = "plotViewCon";
+            plotViewCon.PanCursor = Cursors.Hand;
+            plotViewCon.Size = new Size(485, 196);
+            plotViewCon.TabIndex = 10;
+            plotViewCon.Text = "plotView1";
+            plotViewCon.ZoomHorizontalCursor = Cursors.SizeWE;
+            plotViewCon.ZoomRectangleCursor = Cursors.SizeNWSE;
+            plotViewCon.ZoomVerticalCursor = Cursors.SizeNS;
             // 
             // textBoxMaxSumOut
             // 
@@ -435,7 +435,7 @@
             groupBoxConSearch.Margin = new Padding(4, 3, 4, 3);
             groupBoxConSearch.Name = "groupBoxConSearch";
             groupBoxConSearch.Padding = new Padding(4, 3, 4, 3);
-            groupBoxConSearch.Size = new Size(327, 107);
+            groupBoxConSearch.Size = new Size(314, 104);
             groupBoxConSearch.TabIndex = 6;
             groupBoxConSearch.TabStop = false;
             groupBoxConSearch.Text = "Поиск";
@@ -446,27 +446,28 @@
             buttonSearchCon.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonSearchCon.Image = Properties.Resources.zoom;
             buttonSearchCon.ImageAlign = ContentAlignment.TopCenter;
-            buttonSearchCon.Location = new Point(213, 32);
+            buttonSearchCon.Location = new Point(232, 22);
             buttonSearchCon.Name = "buttonSearchCon";
             buttonSearchCon.Size = new Size(75, 69);
             buttonSearchCon.TabIndex = 7;
             buttonSearchCon.Text = "Найти";
             buttonSearchCon.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonSearchCon, "Нажмите, чтобы найти текст из поля слева");
             buttonSearchCon.UseVisualStyleBackColor = true;
             buttonSearchCon.Click += buttonShearchCon_Click;
             // 
             // textBoxSearchCon
             // 
-            textBoxSearchCon.Location = new Point(27, 78);
+            textBoxSearchCon.Location = new Point(12, 58);
             textBoxSearchCon.Margin = new Padding(4, 3, 4, 3);
             textBoxSearchCon.Name = "textBoxSearchCon";
-            textBoxSearchCon.Size = new Size(179, 23);
+            textBoxSearchCon.Size = new Size(213, 23);
             textBoxSearchCon.TabIndex = 1;
             // 
             // labelSearchContracts
             // 
             labelSearchContracts.AutoSize = true;
-            labelSearchContracts.Location = new Point(27, 32);
+            labelSearchContracts.Location = new Point(13, 29);
             labelSearchContracts.Margin = new Padding(4, 0, 4, 0);
             labelSearchContracts.Name = "labelSearchContracts";
             labelSearchContracts.Size = new Size(99, 15);
@@ -494,13 +495,14 @@
             buttonRefreshStatCon.Font = new Font("Segoe UI", 8F);
             buttonRefreshStatCon.Image = (Image)resources.GetObject("buttonRefreshStatCon.Image");
             buttonRefreshStatCon.ImageAlign = ContentAlignment.TopCenter;
-            buttonRefreshStatCon.Location = new Point(272, 29);
+            buttonRefreshStatCon.Location = new Point(270, 29);
             buttonRefreshStatCon.Margin = new Padding(4, 3, 4, 3);
             buttonRefreshStatCon.Name = "buttonRefreshStatCon";
             buttonRefreshStatCon.Size = new Size(76, 69);
             buttonRefreshStatCon.TabIndex = 3;
             buttonRefreshStatCon.Text = "Обновить статистику";
             buttonRefreshStatCon.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonRefreshStatCon, "Нажмите, чтобы обновить статистикуу из таблицы");
             buttonRefreshStatCon.UseVisualStyleBackColor = true;
             buttonRefreshStatCon.Click += buttonRefreshStatCon_Click;
             // 
@@ -510,13 +512,14 @@
             buttonEditRowCon.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonEditRowCon.Image = (Image)resources.GetObject("buttonEditRowCon.Image");
             buttonEditRowCon.ImageAlign = ContentAlignment.TopCenter;
-            buttonEditRowCon.Location = new Point(194, 29);
+            buttonEditRowCon.Location = new Point(192, 29);
             buttonEditRowCon.Margin = new Padding(4, 3, 4, 3);
             buttonEditRowCon.Name = "buttonEditRowCon";
             buttonEditRowCon.Size = new Size(70, 69);
             buttonEditRowCon.TabIndex = 2;
             buttonEditRowCon.Text = " Изменить данные";
             buttonEditRowCon.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonEditRowCon, "Нажмите, чтобы включить или выключить режим редактирования");
             buttonEditRowCon.UseVisualStyleBackColor = true;
             buttonEditRowCon.Click += buttonEditRowCon_Click;
             // 
@@ -526,13 +529,14 @@
             buttonDelRowCon.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonDelRowCon.Image = (Image)resources.GetObject("buttonDelRowCon.Image");
             buttonDelRowCon.ImageAlign = ContentAlignment.TopCenter;
-            buttonDelRowCon.Location = new Point(101, 29);
+            buttonDelRowCon.Location = new Point(99, 29);
             buttonDelRowCon.Margin = new Padding(4, 3, 4, 3);
             buttonDelRowCon.Name = "buttonDelRowCon";
             buttonDelRowCon.Size = new Size(85, 69);
             buttonDelRowCon.TabIndex = 1;
             buttonDelRowCon.Text = "Удалить договор";
             buttonDelRowCon.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonDelRowCon, "Нажмите, чтобы удалить выделенную строкку");
             buttonDelRowCon.UseVisualStyleBackColor = true;
             buttonDelRowCon.Click += buttonDelRowCon_Click;
             // 
@@ -542,13 +546,14 @@
             buttonAddRowCon.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             buttonAddRowCon.Image = (Image)resources.GetObject("buttonAddRowCon.Image");
             buttonAddRowCon.ImageAlign = ContentAlignment.TopCenter;
-            buttonAddRowCon.Location = new Point(8, 29);
+            buttonAddRowCon.Location = new Point(6, 29);
             buttonAddRowCon.Margin = new Padding(4, 3, 4, 3);
             buttonAddRowCon.Name = "buttonAddRowCon";
             buttonAddRowCon.Size = new Size(85, 69);
             buttonAddRowCon.TabIndex = 0;
             buttonAddRowCon.Text = "Добавить договор";
             buttonAddRowCon.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonAddRowCon, "Нажмите, чтобы внести новый договор через форму");
             buttonAddRowCon.UseVisualStyleBackColor = true;
             buttonAddRowCon.Click += buttonAddRowCon_Click;
             // 
@@ -568,11 +573,12 @@
             // buttonAddFileCon
             // 
             buttonAddFileCon.Image = (Image)resources.GetObject("buttonAddFileCon.Image");
-            buttonAddFileCon.Location = new Point(22, 29);
+            buttonAddFileCon.Location = new Point(23, 29);
             buttonAddFileCon.Margin = new Padding(4, 3, 4, 3);
             buttonAddFileCon.Name = "buttonAddFileCon";
             buttonAddFileCon.Size = new Size(88, 69);
             buttonAddFileCon.TabIndex = 1;
+            toolTip.SetToolTip(buttonAddFileCon, "Нажмите, чтобы загрузить файл");
             buttonAddFileCon.UseVisualStyleBackColor = true;
             buttonAddFileCon.Click += buttonAddFileCon_Click;
             // 
@@ -580,56 +586,193 @@
             // 
             buttonSaveFileCon.Enabled = false;
             buttonSaveFileCon.Image = (Image)resources.GetObject("buttonSaveFileCon.Image");
-            buttonSaveFileCon.Location = new Point(118, 29);
+            buttonSaveFileCon.Location = new Point(119, 29);
             buttonSaveFileCon.Margin = new Padding(4, 3, 4, 3);
             buttonSaveFileCon.Name = "buttonSaveFileCon";
             buttonSaveFileCon.Size = new Size(88, 69);
             buttonSaveFileCon.TabIndex = 0;
+            toolTip.SetToolTip(buttonSaveFileCon, "Нажмите, чтобы сохранить файл с изменениями");
             buttonSaveFileCon.UseVisualStyleBackColor = true;
+            buttonSaveFileCon.Click += buttonSaveFileCon_Click;
             // 
             // dataGridViewCon
             // 
             dataGridViewCon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCon.Location = new Point(4, 149);
+            dataGridViewCon.Location = new Point(4, 116);
             dataGridViewCon.Margin = new Padding(4, 3, 4, 3);
             dataGridViewCon.Name = "dataGridViewCon";
             dataGridViewCon.ReadOnly = true;
             dataGridViewCon.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewCon.Size = new Size(938, 192);
+            dataGridViewCon.Size = new Size(938, 225);
             dataGridViewCon.TabIndex = 1;
             // 
             // Сортруники
             // 
+            Сортруники.Controls.Add(groupBox1);
             Сортруники.Controls.Add(groupBoxEmpSearch);
             Сортруники.Controls.Add(groupBoxEmployeesEdit);
             Сортруники.Controls.Add(groupBoxEmployeesFile);
             Сортруники.Controls.Add(dataGridViewEmp);
             Сортруники.Location = new Point(4, 24);
             Сортруники.Name = "Сортруники";
-            Сортруники.Size = new Size(938, 653);
+            Сортруники.Size = new Size(938, 565);
             Сортруники.TabIndex = 1;
             Сортруники.Text = "Сотрудники";
             Сортруники.UseVisualStyleBackColor = true;
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(plotViewEmp);
+            groupBox1.Controls.Add(textBoxInMaxOklEmp);
+            groupBox1.Controls.Add(textBoxInMinOklEmp);
+            groupBox1.Controls.Add(textBoxInAvgSumOkl);
+            groupBox1.Controls.Add(textBoxInSumOklEmp);
+            groupBox1.Controls.Add(textBoxInCountOklEmp);
+            groupBox1.Controls.Add(textBoxMinOklEmp);
+            groupBox1.Controls.Add(textBoxMaxOklEmp);
+            groupBox1.Controls.Add(textBoxAvgSumOkl);
+            groupBox1.Controls.Add(textBoxSumOklEmp);
+            groupBox1.Controls.Add(textBoxCountOklEmp);
+            groupBox1.Location = new Point(0, 349);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(922, 209);
+            groupBox1.TabIndex = 8;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Статистика договоров";
+            // 
+            // plotViewEmp
+            // 
+            plotViewEmp.Location = new Point(402, 9);
+            plotViewEmp.Name = "plotViewEmp";
+            plotViewEmp.PanCursor = Cursors.Hand;
+            plotViewEmp.Size = new Size(485, 196);
+            plotViewEmp.TabIndex = 10;
+            plotViewEmp.Text = "plotView1";
+            plotViewEmp.ZoomHorizontalCursor = Cursors.SizeWE;
+            plotViewEmp.ZoomRectangleCursor = Cursors.SizeNWSE;
+            plotViewEmp.ZoomVerticalCursor = Cursors.SizeNS;
+            // 
+            // textBoxInMaxOklEmp
+            // 
+            textBoxInMaxOklEmp.Location = new Point(206, 129);
+            textBoxInMaxOklEmp.Name = "textBoxInMaxOklEmp";
+            textBoxInMaxOklEmp.ReadOnly = true;
+            textBoxInMaxOklEmp.Size = new Size(100, 23);
+            textBoxInMaxOklEmp.TabIndex = 9;
+            // 
+            // textBoxInMinOklEmp
+            // 
+            textBoxInMinOklEmp.Location = new Point(206, 168);
+            textBoxInMinOklEmp.Name = "textBoxInMinOklEmp";
+            textBoxInMinOklEmp.ReadOnly = true;
+            textBoxInMinOklEmp.Size = new Size(100, 23);
+            textBoxInMinOklEmp.TabIndex = 8;
+            // 
+            // textBoxInAvgSumOkl
+            // 
+            textBoxInAvgSumOkl.Location = new Point(206, 100);
+            textBoxInAvgSumOkl.Name = "textBoxInAvgSumOkl";
+            textBoxInAvgSumOkl.ReadOnly = true;
+            textBoxInAvgSumOkl.Size = new Size(100, 23);
+            textBoxInAvgSumOkl.TabIndex = 7;
+            // 
+            // textBoxInSumOklEmp
+            // 
+            textBoxInSumOklEmp.Location = new Point(206, 61);
+            textBoxInSumOklEmp.Name = "textBoxInSumOklEmp";
+            textBoxInSumOklEmp.ReadOnly = true;
+            textBoxInSumOklEmp.Size = new Size(100, 23);
+            textBoxInSumOklEmp.TabIndex = 6;
+            // 
+            // textBoxInCountOklEmp
+            // 
+            textBoxInCountOklEmp.Location = new Point(206, 22);
+            textBoxInCountOklEmp.Name = "textBoxInCountOklEmp";
+            textBoxInCountOklEmp.ReadOnly = true;
+            textBoxInCountOklEmp.Size = new Size(100, 23);
+            textBoxInCountOklEmp.TabIndex = 5;
+            // 
+            // textBoxMinOklEmp
+            // 
+            textBoxMinOklEmp.Location = new Point(6, 168);
+            textBoxMinOklEmp.Name = "textBoxMinOklEmp";
+            textBoxMinOklEmp.ReadOnly = true;
+            textBoxMinOklEmp.Size = new Size(184, 23);
+            textBoxMinOklEmp.TabIndex = 4;
+            textBoxMinOklEmp.Text = "Минимальная сумма оклада:\r\n";
+            // 
+            // textBoxMaxOklEmp
+            // 
+            textBoxMaxOklEmp.Location = new Point(6, 129);
+            textBoxMaxOklEmp.Name = "textBoxMaxOklEmp";
+            textBoxMaxOklEmp.ReadOnly = true;
+            textBoxMaxOklEmp.Size = new Size(184, 23);
+            textBoxMaxOklEmp.TabIndex = 3;
+            textBoxMaxOklEmp.Text = "Максимальная сумма оклада:";
+            // 
+            // textBoxAvgSumOkl
+            // 
+            textBoxAvgSumOkl.Location = new Point(6, 100);
+            textBoxAvgSumOkl.Name = "textBoxAvgSumOkl";
+            textBoxAvgSumOkl.ReadOnly = true;
+            textBoxAvgSumOkl.Size = new Size(184, 23);
+            textBoxAvgSumOkl.TabIndex = 2;
+            textBoxAvgSumOkl.Text = "Средняя сумма окладов:";
+            // 
+            // textBoxSumOklEmp
+            // 
+            textBoxSumOklEmp.Location = new Point(6, 61);
+            textBoxSumOklEmp.Name = "textBoxSumOklEmp";
+            textBoxSumOklEmp.ReadOnly = true;
+            textBoxSumOklEmp.Size = new Size(184, 23);
+            textBoxSumOklEmp.TabIndex = 1;
+            textBoxSumOklEmp.Text = "Общая сумма окладов:";
+            // 
+            // textBoxCountOklEmp
+            // 
+            textBoxCountOklEmp.Location = new Point(6, 22);
+            textBoxCountOklEmp.Name = "textBoxCountOklEmp";
+            textBoxCountOklEmp.ReadOnly = true;
+            textBoxCountOklEmp.Size = new Size(184, 23);
+            textBoxCountOklEmp.TabIndex = 0;
+            textBoxCountOklEmp.Text = "Количество окладов";
+            // 
             // groupBoxEmpSearch
             // 
+            groupBoxEmpSearch.Controls.Add(buttonSearchEmp);
             groupBoxEmpSearch.Controls.Add(textBoxSearchEmp);
             groupBoxEmpSearch.Controls.Add(labelSearchEmployees);
-            groupBoxEmpSearch.Location = new Point(635, 3);
+            groupBoxEmpSearch.Location = new Point(615, 3);
             groupBoxEmpSearch.Margin = new Padding(4, 3, 4, 3);
             groupBoxEmpSearch.Name = "groupBoxEmpSearch";
             groupBoxEmpSearch.Padding = new Padding(4, 3, 4, 3);
-            groupBoxEmpSearch.Size = new Size(292, 104);
+            groupBoxEmpSearch.Size = new Size(314, 104);
             groupBoxEmpSearch.TabIndex = 4;
             groupBoxEmpSearch.TabStop = false;
             groupBoxEmpSearch.Text = "Поиск";
+            // 
+            // buttonSearchEmp
+            // 
+            buttonSearchEmp.Enabled = false;
+            buttonSearchEmp.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            buttonSearchEmp.Image = Properties.Resources.zoom;
+            buttonSearchEmp.ImageAlign = ContentAlignment.TopCenter;
+            buttonSearchEmp.Location = new Point(232, 22);
+            buttonSearchEmp.Name = "buttonSearchEmp";
+            buttonSearchEmp.Size = new Size(75, 69);
+            buttonSearchEmp.TabIndex = 8;
+            buttonSearchEmp.Text = "Найти";
+            buttonSearchEmp.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonSearchEmp, "Нажмите, чтобы найти текст из поля слева");
+            buttonSearchEmp.UseVisualStyleBackColor = true;
+            buttonSearchEmp.Click += buttonEmp_Click;
             // 
             // textBoxSearchEmp
             // 
             textBoxSearchEmp.Location = new Point(12, 58);
             textBoxSearchEmp.Margin = new Padding(4, 3, 4, 3);
             textBoxSearchEmp.Name = "textBoxSearchEmp";
-            textBoxSearchEmp.Size = new Size(268, 23);
+            textBoxSearchEmp.Size = new Size(213, 23);
             textBoxSearchEmp.TabIndex = 1;
             // 
             // labelSearchEmployees
@@ -644,7 +787,7 @@
             // 
             // groupBoxEmployeesEdit
             // 
-            groupBoxEmployeesEdit.Controls.Add(buttonRefreshEmp);
+            groupBoxEmployeesEdit.Controls.Add(buttonRefreshStatEmp);
             groupBoxEmployeesEdit.Controls.Add(buttonEditRowEmp);
             groupBoxEmployeesEdit.Controls.Add(buttonDelRowEmp);
             groupBoxEmployeesEdit.Controls.Add(buttonAddRowEmp);
@@ -652,25 +795,27 @@
             groupBoxEmployeesEdit.Margin = new Padding(4, 3, 4, 3);
             groupBoxEmployeesEdit.Name = "groupBoxEmployeesEdit";
             groupBoxEmployeesEdit.Padding = new Padding(4, 3, 4, 3);
-            groupBoxEmployeesEdit.Size = new Size(376, 104);
+            groupBoxEmployeesEdit.Size = new Size(356, 104);
             groupBoxEmployeesEdit.TabIndex = 4;
             groupBoxEmployeesEdit.TabStop = false;
             groupBoxEmployeesEdit.Text = "Редактирование данных";
             // 
-            // buttonRefreshEmp
+            // buttonRefreshStatEmp
             // 
-            buttonRefreshEmp.Enabled = false;
-            buttonRefreshEmp.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            buttonRefreshEmp.Image = (Image)resources.GetObject("buttonRefreshEmp.Image");
-            buttonRefreshEmp.ImageAlign = ContentAlignment.TopCenter;
-            buttonRefreshEmp.Location = new Point(270, 29);
-            buttonRefreshEmp.Margin = new Padding(4, 3, 4, 3);
-            buttonRefreshEmp.Name = "buttonRefreshEmp";
-            buttonRefreshEmp.Size = new Size(70, 69);
-            buttonRefreshEmp.TabIndex = 3;
-            buttonRefreshEmp.Text = "Обновить";
-            buttonRefreshEmp.TextAlign = ContentAlignment.BottomCenter;
-            buttonRefreshEmp.UseVisualStyleBackColor = true;
+            buttonRefreshStatEmp.Enabled = false;
+            buttonRefreshStatEmp.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            buttonRefreshStatEmp.Image = (Image)resources.GetObject("buttonRefreshStatEmp.Image");
+            buttonRefreshStatEmp.ImageAlign = ContentAlignment.TopCenter;
+            buttonRefreshStatEmp.Location = new Point(270, 29);
+            buttonRefreshStatEmp.Margin = new Padding(4, 3, 4, 3);
+            buttonRefreshStatEmp.Name = "buttonRefreshStatEmp";
+            buttonRefreshStatEmp.Size = new Size(70, 69);
+            buttonRefreshStatEmp.TabIndex = 3;
+            buttonRefreshStatEmp.Text = "Обновить";
+            buttonRefreshStatEmp.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonRefreshStatEmp, "Нажмите, чтобы обновить статистикуу из таблицы");
+            buttonRefreshStatEmp.UseVisualStyleBackColor = true;
+            buttonRefreshStatEmp.Click += buttonRefreshStatEmp_Click;
             // 
             // buttonEditRowEmp
             // 
@@ -685,7 +830,9 @@
             buttonEditRowEmp.TabIndex = 2;
             buttonEditRowEmp.Text = "Изменить данные";
             buttonEditRowEmp.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonEditRowEmp, "Нажмите, чтобы включить или выключить режим редактирования");
             buttonEditRowEmp.UseVisualStyleBackColor = true;
+            buttonEditRowEmp.Click += buttonEditRowEmp_Click;
             // 
             // buttonDelRowEmp
             // 
@@ -700,6 +847,7 @@
             buttonDelRowEmp.TabIndex = 1;
             buttonDelRowEmp.Text = "Удалить сотрудника";
             buttonDelRowEmp.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonDelRowEmp, "Нажмите, чтобы удалить выделенную строкку");
             buttonDelRowEmp.UseVisualStyleBackColor = true;
             buttonDelRowEmp.Click += buttonDelRowEmp_Click;
             // 
@@ -716,7 +864,9 @@
             buttonAddRowEmp.TabIndex = 0;
             buttonAddRowEmp.Text = "Добавить сотрудника";
             buttonAddRowEmp.TextAlign = ContentAlignment.BottomCenter;
+            toolTip.SetToolTip(buttonAddRowEmp, "Нажмите, чтобы внести нового договор через форму");
             buttonAddRowEmp.UseVisualStyleBackColor = true;
+            buttonAddRowEmp.Click += buttonAddRowEmp_Click;
             // 
             // groupBoxEmployeesFile
             // 
@@ -752,15 +902,16 @@
             buttonSaveFileEmp.Size = new Size(88, 69);
             buttonSaveFileEmp.TabIndex = 0;
             buttonSaveFileEmp.UseVisualStyleBackColor = true;
+            buttonSaveFileEmp.Click += buttonSaveFileEmp_Click;
             // 
             // dataGridViewEmp
             // 
             dataGridViewEmp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewEmp.Location = new Point(4, 113);
+            dataGridViewEmp.Location = new Point(4, 116);
             dataGridViewEmp.Margin = new Padding(4, 3, 4, 3);
             dataGridViewEmp.Name = "dataGridViewEmp";
             dataGridViewEmp.ReadOnly = true;
-            dataGridViewEmp.Size = new Size(1225, 353);
+            dataGridViewEmp.Size = new Size(938, 225);
             dataGridViewEmp.TabIndex = 2;
             // 
             // openFileDialogEmp
@@ -771,13 +922,20 @@
             // 
             openFileDialogCon.FileName = "openFileDialog1";
             // 
+            // toolTip
+            // 
+            toolTip.ToolTipIcon = ToolTipIcon.Info;
+            toolTip.ToolTipTitle = "Подсказка";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(946, 707);
+            ClientSize = new Size(946, 603);
             Controls.Add(tabControlInfo);
             Controls.Add(menuStripMain);
+            MaximumSize = new Size(962, 642);
+            MinimumSize = new Size(962, 642);
             Name = "FormMain";
             Text = "Договорная деятельность организации";
             Load += FormMain_Load;
@@ -787,13 +945,14 @@
             Договор.ResumeLayout(false);
             groupBoxStatsCon.ResumeLayout(false);
             groupBoxStatsCon.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)chartCon).EndInit();
             groupBoxConSearch.ResumeLayout(false);
             groupBoxConSearch.PerformLayout();
             groupBoxContractsEdit.ResumeLayout(false);
             groupBoxContractsFile.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewCon).EndInit();
             Сортруники.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             groupBoxEmpSearch.ResumeLayout(false);
             groupBoxEmpSearch.PerformLayout();
             groupBoxEmployeesEdit.ResumeLayout(false);
@@ -807,8 +966,8 @@
 
         private MenuStrip menuStripMain;
         private ToolStripMenuItem справкаToolStripMenuItem;
-        private ToolStripMenuItem оПрограммеToolStripMenuItem;
-        private ToolStripMenuItem руководствоПользователяToolStripMenuItem;
+        private ToolStripMenuItem ToolStripMenuItemAbout;
+        private ToolStripMenuItem ToolStripMenuItemGuide;
         private Panel panelRightStats;
         private GroupBox groupBoxCharts;
         private Panel panelLeftStats;
@@ -842,7 +1001,7 @@
         private TextBox textBoxSearchEmp;
         private Label labelSearchEmployees;
         private GroupBox groupBoxEmployeesEdit;
-        private Button buttonRefreshEmp;
+        private Button buttonRefreshStatEmp;
         private Button buttonEditRowEmp;
         private Button buttonDelRowEmp;
         private Button buttonAddRowEmp;
@@ -866,6 +1025,20 @@
         private TextBox textBoxMinSumOut;
         private TextBox textBoxAvgSumOut;
         private TextBox textBoxSumOut;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartCon;
+        private OxyPlot.WindowsForms.PlotView plotViewCon;
+        private Button buttonSearchEmp;
+        private GroupBox groupBox1;
+        private OxyPlot.WindowsForms.PlotView plotViewEmp;
+        private TextBox textBoxInMaxOklEmp;
+        private TextBox textBoxInMinOklEmp;
+        private TextBox textBoxInAvgSumOkl;
+        private TextBox textBoxInSumOklEmp;
+        private TextBox textBoxInCountOklEmp;
+        private TextBox textBoxMinOklEmp;
+        private TextBox textBoxMaxOklEmp;
+        private TextBox textBoxAvgSumOkl;
+        private TextBox textBoxSumOklEmp;
+        private TextBox textBoxCountOklEmp;
+        private ToolTip toolTip;
     }
 }

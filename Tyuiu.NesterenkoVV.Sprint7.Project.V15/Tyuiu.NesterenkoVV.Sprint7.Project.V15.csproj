@@ -9,8 +9,23 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="add.png" />
+    <None Remove="arrow_refresh.png" />
+    <None Remove="ava.jpg" />
+    <None Remove="bullet_delete.png" />
+    <None Remove="exclamation.png" />
+    <None Remove="folder_page.png" />
+    <None Remove="foni-papik-pro-1b2u-p-kartinki-minus-krasnii-na-prozrachnom-fone-8.png" />
+    <None Remove="help.png" />
+    <None Remove="page_go.png" />
+    <None Remove="pencil.png" />
+    <None Remove="table_edit.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.Windows.Compatibility" Version="10.0.1" />
-    <PackageReference Include="WinForms.DataVisualization" Version="1.10.0" />
+    <PackageReference Include="OxyPlot.Core" Version="2.2.0" />
+    <PackageReference Include="OxyPlot.WindowsForms" Version="2.2.0" />
   </ItemGroup>
 
   <ItemGroup>
